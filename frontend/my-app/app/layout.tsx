@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Obserwatorium — Archiwum NASA", template: "%s | Obserwatorium" },
+  title: { default: "ScienceNet — Archiwum NASA", template: "%s | ScienceNet" },
+  applicationName: "ScienceNet",
   description: "Przeszukuj archiwum NASA i odkrywaj artykuły oraz zdjęcia z kosmosu.",
 };
 

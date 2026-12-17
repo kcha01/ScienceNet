@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import { ScienceIcon } from "./components/ScienceIcon";
 import { ArticleSearch } from "./nasa/view/ArticleSearch";
+import { NasaHero } from "./nasa/view/NasaHero";
 
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="flex-1">
       <section aria-labelledby="hero-title" className="relative isolate border-b border-line bg-[#080d1d]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[url('/nasa-nebula.webp')] bg-cover bg-[position:60%_center] sm:bg-center" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#080d1d_0%,#080d1d_24%,#080d1de0_40%,#080d1d26_80%),linear-gradient(0deg,#080d1d_0%,transparent_52%)] max-sm:bg-[linear-gradient(90deg,#080d1df5,#080d1d94),linear-gradient(0deg,#080d1d,transparent)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#080d1d_0%,#080d1df7_24%,#080d1dd6_49%,#080d1d20_86%),linear-gradient(0deg,#080d1d_0%,transparent_48%)] max-sm:bg-[linear-gradient(90deg,#080d1df5,#080d1dc7),linear-gradient(0deg,#080d1d,transparent)]" />
         <div className="relative mx-auto max-w-[1328px] px-5 pt-16 pb-10 sm:px-10 sm:pt-24 sm:pb-14 lg:px-12">
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#365176] bg-[#122140] px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.13em] text-accent uppercase">
             <span className="size-1.5 rounded-full bg-accent" />
@@ -26,10 +26,10 @@ export default function Home({ searchParams }: PageProps<"/">) {
             <span className="w-7 border-t border-accent" />
             01 / Eksploracja kosmosu
           </div>
-          <span className="absolute right-12 bottom-14 hidden items-center gap-2 rounded-md bg-[#080d1d] px-3 py-2 font-mono text-[12px] tracking-widest text-[#c3d2ed] uppercase lg:inline-flex">
-            <ScienceIcon name="target" /> Wizualizacja mgławicy
-          </span>
         </div>
+        <Suspense fallback={null}>
+          <NasaHero />
+        </Suspense>
       </section>
 
       <section id="artykuly" aria-labelledby="archive-title" className="mx-auto max-w-[1328px] px-5 py-10 sm:px-10 sm:py-14 lg:px-12">

@@ -15,6 +15,7 @@ export function NasaHeroGallery({ photos }: { photos: HeroPhoto[] }) {
   const [failed, setFailed] = useState<string[]>([]);
   const available = photos.filter((photo) => !failed.includes(photo.id));
   const candidate = available.length ? available[index % available.length] : undefined;
+  const caption = shown ?? candidate;
 
   useEffect(() => {
     if (paused || available.length < 2) return;
@@ -46,16 +47,16 @@ export function NasaHeroGallery({ photos }: { photos: HeroPhoto[] }) {
       <div className="pointer-events-none mx-auto max-w-[1328px] px-5 pb-6 sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-14 lg:flex lg:justify-end lg:px-12 lg:pb-0">
         <div className="pointer-events-auto flex w-fit max-w-full items-center gap-2 rounded-lg border border-[#435574] bg-[#080d1d] pr-1 pl-3 text-sm text-[#d6e3fb] lg:max-w-[45%]">
           <ScienceIcon name="target" />
-          {shown ? (
+          {caption ? (
             <a
-              href={`https://images.nasa.gov/details/${encodeURIComponent(shown.id)}`}
+              href={`https://images.nasa.gov/details/${encodeURIComponent(caption.id)}`}
               className="inline-flex min-h-11 min-w-0 items-center gap-2 hover:underline"
             >
-              <span className="truncate" title={shown.title}>NASA · {shown.title}</span>
+              <span className="truncate" title={caption.title}>NASA · {caption.title}</span>
               <ScienceIcon name="external" />
             </a>
           ) : (
-            <span className="flex min-h-11 items-center pr-2">{candidate ? "Ładowanie zdjęcia NASA…" : "Zdjęcia NASA są niedostępne"}</span>
+            <span className="flex min-h-11 items-center pr-2">Zdjęcia NASA są niedostępne</span>
           )}
           {available.length > 1 && (
             <button

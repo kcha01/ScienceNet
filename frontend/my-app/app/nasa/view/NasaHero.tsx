@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import { connection } from "next/server";
 import { NasaArticleRepository } from "../model/NasaArticleRepository";
+import { NASA_PHOTO_ORIGIN, NASA_PHOTO_PATH } from "../model/nasaPhotoSource";
 import { NasaHeroGallery, type HeroPhoto } from "./NasaHeroGallery";
 
 const subjects = ["Hubble nebula", "spiral galaxy"];
@@ -15,8 +16,11 @@ export async function NasaHero() {
   for (const result of results) {
     if (result.status !== "fulfilled") continue;
     for (const { nasa_id, title, image_url } of result.value.articles) {
-      if (!image_url?.startsWith("https://images-assets.nasa.gov/image/")) continue;
-      pool.set(nasa_id, { id: nasa_id, title, src: image_url });
+      if (!image_url?.startsWith(`${NASA_PHOTO_ORIGIN}/`)) continue;
+      const { pathname } = new URL(image_url);
+      if (!NASA_PHOTO_PATH.test(pathname)) continue;
+      const src = `/api/nasa-photo?${new URLSearchParams({ path: pathname })}`;
+      pool.set(nasa_id, { id: nasa_id, title, src });
     }
   }
 

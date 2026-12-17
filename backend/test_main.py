@@ -13,13 +13,16 @@ def test_root_returns_greeting_json():
     assert response.json() == {"message": "witaj świecie"}
 
 
-def test_articles_returns_article_json():
+def test_articles_returns_article_list_json():
     response = client.get("/articles")
 
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/json"
-    assert response.json() == {
-        "title": "Pierwsze kroki z FastAPI",
-        "content": "FastAPI to nowoczesny framework do budowy API w Pythonie. "
-        "Pozwala szybko tworzyć endpointy zwracające dane w formacie JSON.",
-    }
+    assert response.json() == [
+        {
+            "title": "Pierwsze kroki z FastAPI",
+            "content": "FastAPI to nowoczesny framework do budowy API "
+            "w Pythonie. Pozwala szybko tworzyć endpointy zwracające dane "
+            "w formacie JSON.",
+        }
+    ]

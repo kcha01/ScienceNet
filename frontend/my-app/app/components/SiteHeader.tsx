@@ -7,6 +7,7 @@ import { ScienceIcon } from "./ScienceIcon";
 
 const links = [
   { href: "/", label: "Archiwum NASA" },
+  { href: "/apod", label: "APOD" },
   { href: "/o-nas", label: "O nas" },
   { href: "/kontakt", label: "Kontakt" },
 ];

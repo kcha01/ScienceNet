@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eu
-cd "$(dirname "$0")/../.."
-
-npm ci --prefix frontend/my-app
-python -m venv .cache/make-python
-exec .cache/make-python/bin/python -m pip install -r backend/requirements.txt

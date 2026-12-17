@@ -19,7 +19,7 @@ export function SiteHeader() {
           <span className="grid size-9 place-items-center rounded-lg border border-[#365176] bg-[#142341] text-accent">
             <ScienceIcon name="orbit" className="size-[22px]" />
           </span>
-          <span className="text-sm font-bold tracking-[0.12em] uppercase">Obserwatorium</span>
+          <span className="text-sm font-bold tracking-[0.08em]">ScienceNet</span>
         </Link>
         <nav aria-label="Główna nawigacja" className="flex flex-wrap items-center gap-x-5 text-sm font-medium sm:gap-x-8">
           <Suspense fallback={<NavLinks pathname={null} />}>

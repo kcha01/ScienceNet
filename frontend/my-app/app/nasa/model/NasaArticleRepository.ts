@@ -13,10 +13,10 @@ export class NasaArticleRepository {
     return NasaArticleRepository.instance;
   }
 
-  async search(query: string): Promise<NasaSearchResult> {
+  async search(query: string, options?: RequestInit & { next?: { revalidate: number } }): Promise<NasaSearchResult> {
     const url = new URL("/nasa/articles", BACKEND_URL);
     url.searchParams.set("q", query);
-    return this.parse(await fetch(url));
+    return this.parse(await fetch(url, options));
   }
 
   // Resolves to null when the backend does not know the article.

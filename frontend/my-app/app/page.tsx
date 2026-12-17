@@ -1,69 +1,49 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import { ScienceIcon } from "./components/ScienceIcon";
+import { ArticleSearch } from "./nasa/view/ArticleSearch";
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Logo Next.js"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Aby zacząć, edytuj plik{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>
-            .
+    <main className="flex-1">
+      <section aria-labelledby="hero-title" className="relative isolate border-b border-line bg-[#080d1d]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[url('/nasa-nebula.webp')] bg-cover bg-[position:60%_center] sm:bg-center" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#080d1d_0%,#080d1d_24%,#080d1de0_40%,#080d1d26_80%),linear-gradient(0deg,#080d1d_0%,transparent_52%)] max-sm:bg-[linear-gradient(90deg,#080d1df5,#080d1d94),linear-gradient(0deg,#080d1d,transparent)]" />
+        <div className="relative mx-auto max-w-[1328px] px-5 pt-16 pb-10 sm:px-10 sm:pt-24 sm:pb-14 lg:px-12">
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#365176] bg-[#122140] px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.13em] text-accent uppercase">
+            <span className="size-1.5 rounded-full bg-accent" />
+            Archiwum NASA
+          </div>
+          <h1 id="hero-title" className="max-w-3xl text-[clamp(2.5rem,8.4vw,6.5rem)] leading-[0.97] font-semibold tracking-[-0.07em] text-foreground">
+            Odkrywaj<br /><span className="text-[#a9c7ff]">Wszechświat.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Szukasz punktu wyjścia lub dodatkowych instrukcji? Zajrzyj do{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Szablonów
-            </a>{" "}
-            lub do{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Centrum nauki
-            </a>
-            .
+          <p className="mt-6 max-w-[30rem] text-base leading-relaxed text-muted sm:text-lg">
+            Przeszukuj archiwum NASA. Zobacz zdjęcia odległych galaktyk i poznaj historie misji, które zmieniły nasze spojrzenie na kosmos.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Logo Vercel"
-              width={16}
-              height={14}
-            />
-            Wdróż teraz
+          <a href="#artykuly" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-lg bg-accent px-5 text-sm font-semibold text-[#090f20] hover:bg-[#c3d7ff]">
+            Przeglądaj archiwum <ScienceIcon name="down" />
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Dokumentacja
-          </a>
+          <div className="mt-10 flex items-center gap-3 font-mono text-[12px] tracking-[0.14em] text-[#c3d2ed] uppercase sm:mt-14">
+            <span className="w-7 border-t border-accent" />
+            01 / Eksploracja kosmosu
+          </div>
+          <span className="absolute right-12 bottom-14 hidden items-center gap-2 rounded-md bg-[#080d1d] px-3 py-2 font-mono text-[12px] tracking-widest text-[#c3d2ed] uppercase lg:inline-flex">
+            <ScienceIcon name="target" /> Wizualizacja mgławicy
+          </span>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="artykuly" aria-labelledby="archive-title" className="mx-auto max-w-[1328px] px-5 py-10 sm:px-10 sm:py-14 lg:px-12">
+        <div className="mb-7">
+          <p className="mb-3 flex items-center gap-2.5 font-mono text-[12px] tracking-[0.15em] text-accent uppercase">
+            <ScienceIcon name="database" /> Biblioteka cyfrowa
+          </p>
+          <h2 id="archive-title" className="text-3xl font-semibold tracking-[-0.04em] sm:text-[2.75rem]">Artykuły NASA</h2>
+          <p className="mt-2 text-base text-muted">Znajdź artykuły i zdjęcia według tematu, misji lub obiektu.</p>
+        </div>
+        <Suspense fallback={<p role="status" className="text-muted">Ładowanie archiwum…</p>}>
+          <ArticleSearch searchParams={searchParams} />
+        </Suspense>
+      </section>
+    </main>
   );
 }

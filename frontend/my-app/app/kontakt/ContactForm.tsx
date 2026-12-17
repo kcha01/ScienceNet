@@ -6,7 +6,7 @@ import { sendContactMessage, type ContactState } from "./actions";
 const initialState: ContactState = { status: "idle", message: "" };
 
 const inputClass =
-  "w-full rounded-lg border border-black/[.08] bg-white px-4 py-3 text-base text-black outline-none transition-colors focus:border-black/40 dark:border-white/[.145] dark:bg-zinc-950 dark:text-zinc-50 dark:focus:border-white/40";
+  "w-full rounded-lg border border-[#435574] bg-panel px-4 py-3 text-base text-foreground";
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(
@@ -75,7 +75,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="flex h-12 w-full items-center justify-center rounded-full bg-foreground px-5 text-base font-medium text-background transition-colors hover:bg-[#383838] disabled:opacity-60 dark:hover:bg-[#ccc] sm:w-fit"
+        className="flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-[#090f20] hover:bg-[#c3d7ff] disabled:cursor-not-allowed sm:w-fit"
       >
         {pending ? "Wysyłanie…" : "Wyślij wiadomość"}
       </button>

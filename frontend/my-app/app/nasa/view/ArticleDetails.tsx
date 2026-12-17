@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ScienceIcon } from "../../components/ScienceIcon";
 import { NasaArticleRepository } from "../model/NasaArticleRepository";
 import { createArticleMedia } from "./ArticleMedia";
 import { ArticleDate } from "./ArticleDate";
@@ -16,7 +18,7 @@ export async function ArticleDetails({
 
   if (article === undefined) {
     return (
-      <p role="alert" className="text-lg text-red-600 dark:text-red-400">
+      <p role="alert" className="text-lg text-red-300">
         Nie udało się pobrać artykułu. Sprawdź, czy backend działa.
       </p>
     );
@@ -27,15 +29,20 @@ export async function ArticleDetails({
 
   return (
     <article className="flex flex-col gap-6">
+      <Link href="/#artykuly" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-accent hover:underline">
+        <ScienceIcon name="arrow" className="size-4 rotate-180" /> Wróć do archiwum
+      </Link>
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+        <h1 className="text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-5xl">
           {article.title}
         </h1>
         <ArticleDate value={article.date_created} />
       </div>
-      {createArticleMedia(article.image_url).render(article.title)}
+      <div className="overflow-hidden rounded-xl border border-line">
+        {createArticleMedia(article.image_url).render(article.title)}
+      </div>
       {article.description && (
-        <p className="whitespace-pre-line text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+        <p className="text-lg leading-8 wrap-anywhere whitespace-pre-line text-muted">
           {article.description}
         </p>
       )}

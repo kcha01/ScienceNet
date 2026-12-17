@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PhotoPreview } from "./PhotoPreview";
+import { PhotoPlaceholder, PhotoPreview } from "./PhotoPreview";
 
 // Polymorphic media of an article: every subclass renders itself
 // in its own way, so the card never checks which kind it holds.
@@ -22,11 +22,7 @@ class PhotoMedia extends ArticleMedia {
 
 class MissingMedia extends ArticleMedia {
   render(): ReactNode {
-    return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-lg bg-zinc-100 text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
-        Brak zdjęcia
-      </div>
-    );
+    return <PhotoPlaceholder />;
   }
 }
 

@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Create Next App",
-  description: "Aplikacja utworzona za pomocą Create Next App",
+  title: { default: "Obserwatorium — Archiwum NASA", template: "%s | Obserwatorium" },
+  description: "Przeszukuj archiwum NASA i odkrywaj artykuły oraz zdjęcia z kosmosu.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <SiteHeader />
         {children}
       </body>

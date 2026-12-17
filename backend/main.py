@@ -4,8 +4,11 @@ import httpx
 from fastapi import FastAPI, HTTPException, Path, Query
 from pydantic import BaseModel
 
+from apod import router as apod_router
+
 # Główna instancja aplikacji FastAPI, do której podpinane są endpointy.
 app = FastAPI()
+app.include_router(apod_router)
 
 # Komunikat zwracany, gdy artykuł o podanym indeksie nie istnieje.
 ARTICLE_NOT_FOUND = "Nie znaleziono artykułu"

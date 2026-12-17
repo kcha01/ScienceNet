@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         hostname: "images-assets.nasa.gov",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "assets.science.nasa.gov",
+        pathname: "/dynamicimage/assets/**",
+      },
     ],
   },
   turbopack: {
